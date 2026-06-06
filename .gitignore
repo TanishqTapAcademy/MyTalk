@@ -1,0 +1,13 @@
+node_modules/
+dist/
+backend/dist/
+frontend/dist/
+release/
+out/
+*.log
+.DS_Store
+
+# Bundled engine artifacts (added in the transcription phase, not committed)
+resources/whisper/**/whisper-cli
+resources/whisper/**/whisper-cli.exe
+resources/models/*.bin

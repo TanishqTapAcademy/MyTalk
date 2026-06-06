@@ -1,0 +1,26 @@
+{
+  "name": "shuuuu",
+  "version": "1.0.0",
+  "description": "Local speech-to-text dictation desktop app (Electron + React + whisper.cpp)",
+  "main": "backend/dist/main.js",
+  "scripts": {
+    "build:backend": "tsc -p tsconfig.backend.json",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cross-env NODE_ENV=development electron .",
+    "dev": "npm run build:backend && concurrently -k -n frontend,backend \"npm:dev:frontend\" \"npm:dev:backend\"",
+    "start": "npm run build && electron ."
+  },
+  "keywords": ["electron", "whisper", "speech-to-text", "dictation"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron": "^41.7.1",
+    "electron-builder": "^26.8.1",
+    "typescript": "^6.0.3"
+  }
+}
