@@ -96,16 +96,9 @@ function App() {
           <kbd>{hotkey}</kbd>
         </Row>
 
-        <Row
-          label="Language"
-          hint={language === 'en' ? 'Fast (small model)' : 'Accurate (medium model, slower)'}
-        >
+        <Row label="Language" hint="Model: ggml-base.en">
           <select value={language} onChange={(e) => setLanguage(e.target.value)}>
             <option value="en">English</option>
-            <option value="kn">Kannada (ಕನ್ನಡ)</option>
-            <option value="hi">Hindi (हिन्दी)</option>
-            <option value="ta">Tamil (தமிழ்)</option>
-            <option value="te">Telugu (తెలుగు)</option>
             <option value="auto">Auto-detect</option>
           </select>
         </Row>

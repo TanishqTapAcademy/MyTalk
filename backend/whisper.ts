@@ -1,11 +1,7 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import os from "node:os";
 
 const execFileAsync = promisify(execFile);
-
-// Use all available cores to speed up CPU transcription.
-const THREADS = String(Math.max(1, os.cpus().length));
 
 // Strip whole-line non-speech tokens like [BLANK_AUDIO] or (silence),
 // then join into one clean line.
@@ -29,13 +25,7 @@ export async function transcribe(
 ): Promise<string> {
   // "auto" lets whisper detect the spoken language (multilingual model only).
   const lang = language === "auto" ? "auto" : language;
-  const args = [
-    "-m", model,
-    "-f", wavPath,
-    "-nt", "-np",
-    "-l", lang,
-    "-t", THREADS,
-  ];
+  const args = ["-m", model, "-f", wavPath, "-nt", "-np", "-l", lang];
   try {
     const { stdout } = await execFileAsync(binary, args, {
       maxBuffer: 16 * 1024 * 1024,
